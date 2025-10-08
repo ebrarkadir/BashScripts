@@ -15,9 +15,8 @@ done < /proc/meminfo
 buff_cache=$(( buffer + cached + sreclaim - shared ))
 used=$(( total - free - buff_cache ))
 
-
-toMB()  { echo "scale=2; $1/1024" | bc -l; }
-toPct() { echo "scale=2; $1*100/$total" | bc -l; }
+toMB()  { awk -v val="$1" 'BEGIN { printf "%.2f", val/1024 }'; }
+toPct() { awk -v val="$1" -v tot="$total" 'BEGIN { printf "%.2f", val*100/tot }'; }
 
 printf "total       : %s MB\n"   "$(toMB "$total")"
 printf "used        : %s MB (%.2f%%)\n" "$(toMB "$used")" "$(toPct "$used")"
